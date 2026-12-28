@@ -17,8 +17,10 @@ test_invalid_json (test_app.PromptTests.test_invalid_json) ... ok
 test_no_review (test_app.PromptTests.test_no_review) ... ok
 test_optimized_chaining (test_app.PromptTests.test_optimized_chaining) ... ok
 test_reject_invented_evidence (test_app.PromptTests.test_reject_invented_evidence) ... ok
+test_schema_and_token_metrics (test_llm.OllamaContractTests.test_schema_and_token_metrics) ... ok
+test_zero_shot_no_schema (test_llm.OllamaContractTests.test_zero_shot_no_schema) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.097s
+Ran 21 tests in 0.070s
 
 OK

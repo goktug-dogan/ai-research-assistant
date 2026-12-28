@@ -36,7 +36,7 @@ def index(): return FileResponse(ROOT/"static/index.html")
 @app.get("/api/status")
 def status():
     client=LLM()
-    return {"mode":client.mode,"model":client.model if client.mode=="live" else "Offline demo","configured":bool(client.key) or "api.openai.com" not in client.base}
+    return {"mode":client.mode,"model":client.model if client.mode=="live" else "Offline demo","provider":client.provider,"configured":client.provider=="ollama" or bool(client.key) or "api.openai.com" not in client.base}
 
 @app.post("/api/sessions")
 def create_session():

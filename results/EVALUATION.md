@@ -6,7 +6,7 @@ See `unit_test_results.txt` for the executed test log. Tests exercise the actual
 
 ## Live model benchmark — awaiting configuration
 
-No LLM API credentials are configured in the development environment. No actual LLM outputs or numerical improvements are claimed. Configure `.env` for a live model and run:
+The user's local Ollama server is not reachable from this development environment. A local Ollama model does not require an API key. No actual LLM outputs or numerical improvements are claimed. Configure `.env` for a live model and run:
 
 ```bash
 python -m tests.benchmark

@@ -36,18 +36,35 @@ cp .env.example .env
 # Copy-Item .env.example .env
 ```
 
-### Live language model
+### Local language model (Ollama)
 
-The default selected model is **GPT-4o mini** via an OpenAI-compatible Chat Completions endpoint. To use the live workflow, change the settings in `.env`:
+The selected default model is **Qwen2.5 7B**, served locally by Ollama. It supports multilingual tasks and structured output through Ollama's native chat API. No hosted API key is needed.
+
+1. Install and launch Ollama if not already running.
+2. Download the model:
+
+```bash
+ollama pull qwen2.5:7b
+ollama list
+```
+
+3. The copied `.env` already has the following configuration:
 
 ```dotenv
 LLM_MODE=live
-LLM_BASE_URL=https://api.openai.com/v1
-LLM_API_KEY=YOUR_API_KEY
-LLM_MODEL=gpt-4o-mini
+LLM_PROVIDER=ollama
+LLM_BASE_URL=http://127.0.0.1:11434
+LLM_MODEL=qwen2.5:7b
+LLM_TIMEOUT=300
+OLLAMA_NUM_CTX=8192
+OLLAMA_NUM_PREDICT=1600
 ```
 
-An API credential is required for the hosted provider and API usage may incur charges. A ChatGPT subscription does not automatically provide API credits. Do not commit the API key. Only selected document passages are sent to the configured provider; use non-sensitive documents unless you have permission. A compatible local server can also be configured with its base URL, installed chat model, and optional API key; it must support Chat Completions and JSON object output.
+If the installed model is different, set `LLM_MODEL` to its exact name from `ollama list`. If the machine has limited RAM or VRAM, use `qwen2.5:3b` after downloading it and lower `OLLAMA_NUM_CTX` if necessary. Model quality and latency may differ. The native `/api/chat` endpoint uses a JSON schema for the optimized workflow and returns token counts. A compatible hosted API is still supported by setting `LLM_PROVIDER=openai`, an appropriate base URL, key and model.
+
+- Model: https://ollama.com/library/qwen2.5:7b
+- API: https://docs.ollama.com/api/chat
+- Structured output: https://docs.ollama.com/capabilities/structured-outputs
 
 ### Start the server
 
@@ -55,7 +72,7 @@ An API credential is required for the hosted provider and API usage may incur ch
 python -m uvicorn app.main:app --reload
 ```
 
-Open http://127.0.0.1:8000 in your browser. With `LLM_MODE=demo`, click **Örnek belgeleri ekle** to try the interface without a key. Demo results are deterministic source excerpts, not generated model answers.
+Open http://127.0.0.1:8000 in your browser. With `LLM_MODE=demo` (or no .env file), click **Örnek belgeleri ekle** to try the interface without a key. Demo results are deterministic source excerpts, not generated model answers.
 
 ## Prompt engineering methods
 
@@ -111,7 +128,7 @@ Run the real LLM benchmark after setting live mode:
 python -m tests.benchmark
 ```
 
-The benchmark calls both workflows for eight tasks (24 model calls with review enabled), saves raw JSON outputs and a CSV score sheet in `results/`. It measures keyword recall (where applicable), exact-quote validation, calls, elapsed time, and tokens. Complete the blank correctness/groundedness/completeness columns by comparing answers with the ground truth in `tests/scenarios.json`. No live quality scores are claimed before this benchmark is run. Live output files are ignored by default to avoid accidentally committing private materials; for the provided synthetic fixtures only, review and explicitly add them before submission.
+The benchmark calls both workflows for eight tasks (24 model calls with review enabled), saves raw JSON outputs and a CSV score sheet in `results/`. It measures keyword recall (where applicable), exact-quote validation, calls, elapsed time, and tokens. Complete the blank correctness/groundedness/completeness columns by comparing answers with the ground truth in `tests/scenarios.json`. No live quality scores are claimed before this benchmark is run. Keep Ollama running during the benchmark; 24 calls may take several minutes or longer depending on hardware. Live output files are ignored by default to avoid accidentally committing private materials; for the provided synthetic fixtures only, review and explicitly add them before submission.
 
 ## Limitations
 
