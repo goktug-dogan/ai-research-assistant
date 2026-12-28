@@ -1,0 +1,2 @@
+SYNTHETIC TEACHING DOCUMENT — Study A: Retrieval-based tutoring pilot
+This fictional study evaluates retrieval-based tutoring among 48 undergraduate students over six weeks. Participants were assigned to a retrieval tutor or a standard worksheet group. The retrieval tutor group achieved a mean final test score of 78 points, while the worksheet group achieved 70 points. The study did not report confidence intervals or significance tests. The authors note that the small sample size and single university limit generalizability.
