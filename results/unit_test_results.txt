@@ -1,0 +1,24 @@
+test_bad_file (test_app.APITests.test_bad_file) ... ok
+test_demo_both (test_app.APITests.test_demo_both) ... ok
+test_empty_analysis (test_app.APITests.test_empty_analysis) ... ok
+test_home (test_app.APITests.test_home) ... ok
+test_session_isolation (test_app.APITests.test_session_isolation) ... ok
+test_upload_delete (test_app.APITests.test_upload_delete) ... ok
+test_compare_coverage (test_app.DocumentTests.test_compare_coverage) ... ok
+test_compare_needs_two (test_app.DocumentTests.test_compare_needs_two) ... ok
+test_empty_pdf (test_app.DocumentTests.test_empty_pdf) ... ok
+test_extract_metadata (test_app.DocumentTests.test_extract_metadata) ... ok
+test_invalid_type (test_app.DocumentTests.test_invalid_type) ... ok
+test_pdf_page_metadata (test_app.DocumentTests.test_pdf_page_metadata) ... ok
+test_retrieval (test_app.DocumentTests.test_retrieval) ... ok
+test_baseline_one_call (test_app.PromptTests.test_baseline_one_call) ... ok
+test_demo_label (test_app.PromptTests.test_demo_label) ... ok
+test_invalid_json (test_app.PromptTests.test_invalid_json) ... ok
+test_no_review (test_app.PromptTests.test_no_review) ... ok
+test_optimized_chaining (test_app.PromptTests.test_optimized_chaining) ... ok
+test_reject_invented_evidence (test_app.PromptTests.test_reject_invented_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.097s
+
+OK
