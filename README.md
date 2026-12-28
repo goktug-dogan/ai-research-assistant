@@ -1,6 +1,6 @@
 # Research Desk — AI Research Assistant
 
-**Prompt Engineering term project** · Göktuğ Doğan & Ali Kemal Dilek
+**Prompt Engineering term project** · Göktuğ Doğan (1306220120) & Ali Kemal Dilek (1306230043)
 
 Research Desk is a document-grounded academic research web application. It helps students extract evidence from research documents, formulate answers, summarize studies, compare papers and examine scientific claims. It makes the effect of prompt design observable by running a zero-shot baseline and an optimized workflow against the same retrieved passages.
 
@@ -11,7 +11,6 @@ Research Desk is a document-grounded academic research web application. It helps
 - Baseline and optimized prompts, with optional second-pass evidence review.
 - Side-by-side responses, model-call count, token usage, latency and verified quotation count.
 - Source passage IDs, document names, page numbers, and exact evidence quotations.
-- Download analysis results as JSON.
 - Offline extractive demo with synthetic teaching documents (not an LLM output).
 
 ## Quick start
@@ -38,13 +37,13 @@ cp .env.example .env
 
 ### Local language model (Ollama)
 
-The selected default model is **Qwen2.5 7B**, served locally by Ollama. It supports multilingual tasks and structured output through Ollama's native chat API. No hosted API key is needed.
+The selected default model is **Qwen3 8B**, served locally by Ollama. It is an Apache-2.0 licensed model from the newer Qwen3 family and supports multilingual tasks. We use structured output through Ollama's native chat API. No hosted API key is needed. The default non-thinking mode keeps model settings consistent across prompt strategies.
 
 1. Install and launch Ollama if not already running.
 2. Download the model:
 
 ```bash
-ollama pull qwen2.5:7b
+ollama pull qwen3:8b
 ollama list
 ```
 
@@ -54,15 +53,16 @@ ollama list
 LLM_MODE=live
 LLM_PROVIDER=ollama
 LLM_BASE_URL=http://127.0.0.1:11434
-LLM_MODEL=qwen2.5:7b
+LLM_MODEL=qwen3:8b
 LLM_TIMEOUT=300
 OLLAMA_NUM_CTX=8192
 OLLAMA_NUM_PREDICT=1600
+OLLAMA_THINK=false
 ```
 
-If the installed model is different, set `LLM_MODEL` to its exact name from `ollama list`. If the machine has limited RAM or VRAM, use `qwen2.5:3b` after downloading it and lower `OLLAMA_NUM_CTX` if necessary. Model quality and latency may differ. The native `/api/chat` endpoint uses a JSON schema for the optimized workflow and returns token counts. A compatible hosted API is still supported by setting `LLM_PROVIDER=openai`, an appropriate base URL, key and model.
+If the installed model is different, set `LLM_MODEL` to its exact name from `ollama list`. If the machine has limited RAM or VRAM, use `qwen3:4b` after downloading it and lower `OLLAMA_NUM_CTX` if necessary. Model quality and latency may differ. The native `/api/chat` endpoint uses a JSON schema for the optimized workflow and returns token counts. A compatible hosted API is still supported by setting `LLM_PROVIDER=openai`, an appropriate base URL, key and model.
 
-- Model: https://ollama.com/library/qwen2.5:7b
+- Model: https://ollama.com/library/qwen3:8b
 - API: https://docs.ollama.com/api/chat
 - Structured output: https://docs.ollama.com/capabilities/structured-outputs
 
@@ -84,6 +84,8 @@ Open http://127.0.0.1:8000 in your browser. With `LLM_MODE=demo` (or no .env fil
 | Structured output | JSON response format, schema parsing and exact source-quote validation |
 | Prompt chaining | Optional audit pass using `prompts/review.txt` |
 | RAG | Page-preserving chunking, lexical relevance scoring, and retrieved context injection |
+
+The interface lists the strategies as **Role Prompting + Few-shot + Structured Output**, **Zero-shot (Baseline)** and **A/B Comparison — Baseline vs. Optimized**. The **Prompt Chaining (Evidence Review)** checkbox enables a separate second model call to review the first response against the same retrieved evidence; exact quote validation remains active even if this checkbox is disabled.
 
 The baseline and optimized versions receive the same candidate passages. This controls retrieval context but tests the combined prompt design changes, not the isolated causal effect of each technique. The optimized mode normally uses two model calls, so latency and token cost are reported separately.
 
@@ -141,4 +143,4 @@ The benchmark calls both workflows for eight tasks (24 model calls with review e
 
 ## Team
 
-Göktuğ Doğan & Ali Kemal Dilek. Generative AI-assisted development is permitted by the course brief. Both team members should review, understand and approve the work, commit attribution and experimental results before submission.
+Göktuğ Doğan (1306220120) & Ali Kemal Dilek (1306230043). Generative AI-assisted development is permitted by the course brief. Both team members should review, understand and approve the work, commit attribution and experimental results before submission.

@@ -69,6 +69,15 @@ class APITests(unittest.TestCase):
     def setUp(self):
         self.client=TestClient(app);self.sid=self.client.post("/api/sessions").json()["session_id"];self.url=f"/api/sessions/{self.sid}"
     def test_home(self): self.assertEqual(self.client.get("/").status_code,200)
+    def test_teacher_facing_labels(self):
+        html=self.client.get("/").text
+        for value in ("Zero-shot (Baseline)","Role Prompting + Few-shot + Structured Output","A/B Comparison","Prompt Chaining (Evidence Review)","Göktuğ Doğan · 1306220120","Ali Kemal Dilek · 1306230043"):
+            self.assertIn(value,html)
+        self.assertNotIn("data-example=",html)
+        js=self.client.get("/static/app.js").text
+        self.assertNotIn("Sonuçları JSON olarak indir",js)
+        self.assertNotIn("createObjectURL",js)
+
     def test_empty_analysis(self):
         self.assertEqual(self.client.post(self.url+"/analyze",json={"question":"What?"}).status_code,400)
     def test_upload_delete(self):

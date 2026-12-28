@@ -3,6 +3,7 @@ test_demo_both (test_app.APITests.test_demo_both) ... ok
 test_empty_analysis (test_app.APITests.test_empty_analysis) ... ok
 test_home (test_app.APITests.test_home) ... ok
 test_session_isolation (test_app.APITests.test_session_isolation) ... ok
+test_teacher_facing_labels (test_app.APITests.test_teacher_facing_labels) ... ok
 test_upload_delete (test_app.APITests.test_upload_delete) ... ok
 test_compare_coverage (test_app.DocumentTests.test_compare_coverage) ... ok
 test_compare_needs_two (test_app.DocumentTests.test_compare_needs_two) ... ok
@@ -21,6 +22,6 @@ test_schema_and_token_metrics (test_llm.OllamaContractTests.test_schema_and_toke
 test_zero_shot_no_schema (test_llm.OllamaContractTests.test_zero_shot_no_schema) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 0.070s
+Ran 22 tests in 0.073s
 
 OK

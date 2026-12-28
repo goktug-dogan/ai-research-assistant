@@ -26,12 +26,11 @@
       </div>
       <label class="field-label" for="question">Araştırma sorusu veya talimat</label>
       <textarea id="question" maxlength="2000" placeholder="Örn. Çalışmada kullanılan örneklem büyüklüğü nedir?"></textarea>
-      <div class="examples"><span>Örnek:</span><button data-example="Study A'da kaç öğrenci yer aldı?">Örneklem büyüklüğü</button><button data-example="What are the limitations of the studies?">Çalışma sınırlılıkları</button></div>
-      <div class="settings"><div><label class="field-label" for="variant">Prompt stratejisi</label><select id="variant"><option value="optimized">Optimize edilmiş</option><option value="baseline">Temel (zero-shot)</option><option value="both">İkisini karşılaştır</option></select></div><label class="check-row"><input id="review" type="checkbox" checked> Kanıt denetimi (prompt chaining)</label></div>
+      <div class="settings"><div><label class="field-label" for="variant">Prompt stratejisi</label><select id="variant"><option value="optimized">Role Prompting + Few-shot + Structured Output</option><option value="baseline">Zero-shot (Baseline)</option><option value="both">A/B Comparison — Baseline vs. Optimized</option></select></div><label class="check-row" title="İlk model yanıtını ikinci bir çağrıda kaynak pasajlarıyla karşılaştırır."><input id="review" type="checkbox" checked> Prompt Chaining (Evidence Review)</label></div>
       <button id="analyze" class="primary">Analizi başlat <span>→</span></button>
     </section>
     <section id="results" aria-live="polite"><div class="result-empty"><div class="empty-icon">✧</div><strong>Analiz sonuçları burada görünecek</strong><p>Başlamak için belge yükleyin ve araştırma sorunuzu girin.</p></div></section>
-    <footer>Göktuğ Doğan · Ali Kemal Dilek <span>Kaynaklı araştırma, şeffaf değerlendirme</span></footer>
+    <footer><span>Göktuğ Doğan · 1306220120</span><span>Ali Kemal Dilek · 1306230043</span></footer>
   </main>
 </div>
 <script src="/static/app.js" defer></script></body></html>

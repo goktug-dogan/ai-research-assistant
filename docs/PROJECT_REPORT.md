@@ -1,7 +1,7 @@
 # Research Desk: Prompt Engineering Tabanlı Akademik Araştırma Asistanı
 
 **Prompt Engineering Dersi — Dönem Projesi**  
-**Hazırlayanlar:** Göktuğ Doğan ve Ali Kemal Dilek
+**Hazırlayanlar:** Göktuğ Doğan (1306220120) ve Ali Kemal Dilek (1306230043)
 
 ## 1. Problem tanımı ve amaç
 
@@ -13,7 +13,7 @@ Kullanıcı bir veya daha fazla makale yükler ve soru-cevap, özetleme, karşı
 
 ## 3. Sistem mimarisi ve araçlar
 
-Python, FastAPI ve Uvicorn backend için; HTML, CSS ve JavaScript arayüz için; PyPDF metin çıkarımı için kullanılmıştır. Kullanıcı belgeleri geçici, oturuma özgü bellekte tutulur. Metin 230 sözcüklük, 40 sözcük örtüşmeli pasajlara ayrılır. Soru-cevap ve iddia kontrolünde sözcük sıklığı ve ters belge sıklığına dayalı leksikal skorla ilk 10 pasaj seçilir. Özet ve karşılaştırma görevlerinde belge kapsamı korunmaya çalışılır. Seçili model Qwen2.5 7B olup yerel Ollama sunucusunun /api/chat uç noktası üzerinden çalıştırılır. Çok dilli görevlerde kullanılabilmesi, JSON yapılandırılmış çıktı desteği ve yerel çalıştırma olanağı seçim gerekçeleridir. Optimize edilmiş yaklaşımda Ollama'ya JSON şeması iletilir. Model adı, bağlam uzunluğu ve çıktı sınırı ortam değişkenleriyle yapılandırılabilir. Model seçiminin kalite ve hız açısından avantajları henüz deney sonuçlarıyla doğrulanmış değildir. Model ve API belgeleri: https://ollama.com/library/qwen2.5:7b ve https://docs.ollama.com/api/chat.
+Python, FastAPI ve Uvicorn backend için; HTML, CSS ve JavaScript arayüz için; PyPDF metin çıkarımı için kullanılmıştır. Kullanıcı belgeleri geçici, oturuma özgü bellekte tutulur. Metin 230 sözcüklük, 40 sözcük örtüşmeli pasajlara ayrılır. Soru-cevap ve iddia kontrolünde sözcük sıklığı ve ters belge sıklığına dayalı leksikal skorla ilk 10 pasaj seçilir. Özet ve karşılaştırma görevlerinde belge kapsamı korunmaya çalışılır. Seçili model Qwen3 8B olup yerel Ollama sunucusunun /api/chat uç noktası üzerinden çalıştırılır. Apache 2.0 lisanslı, daha yeni Qwen3 ailesine ait olması, çok dilli görevlerde kullanılabilmesi, JSON yapılandırılmış çıktı desteği ve yerel çalıştırma olanağı seçim gerekçeleridir. Her iki prompt stratejisinde de aynı üretim parametreleri kullanılır; modelin düşünme modu varsayılan olarak kapatılmıştır. Optimize edilmiş yaklaşımda Ollama'ya JSON şeması iletilir. Model adı, bağlam uzunluğu ve çıktı sınırı ortam değişkenleriyle yapılandırılabilir. Model seçiminin kalite ve hız açısından avantajları henüz deney sonuçlarıyla doğrulanmış değildir. Model ve API belgeleri: https://ollama.com/library/qwen3:8b ve https://docs.ollama.com/api/chat.
 
 ## 4. Prompt Engineering teknikleri ve optimizasyon
 
@@ -26,7 +26,7 @@ Python, FastAPI ve Uvicorn backend için; HTML, CSS ve JavaScript arayüz için;
 | RAG | Seçilen belge pasajları kullanıcı mesajı bağlamına eklenir. |
 | Prompt Chaining | İsteğe bağlı ikinci istekte kanıt denetçisi ilk cevabı kaynaklara göre düzenler. |
 
-Temel promptun kısa ve serbest biçimli olması; kaynak kimliklerinin bulunmaması, yanıtın düzensizliği ve doğrulamanın zorlaşması bakımından bir başlangıç noktasıdır. Optimize edilmiş promptta rol tanımlama, örnek, kaynak kullanma kuralları, "kanıt yoksa belirt" ilkesi, çıktı şeması ve denetleme adımı bir araya getirilmiştir. Program, iddia edilen alıntıyı ilgili pasaj metninde arar ve geçersiz kayıtları çıkarır. Birebir alıntının varlığı ile iddianın mantıksal olarak desteklenmesi farklıdır; ikincisi uzman/kullanıcı incelemesine ihtiyaç duyar. Prompt dosyaları `prompts/` dizininde açıkça sunulmuştur.
+Temel promptun kısa ve serbest biçimli olması; kaynak kimliklerinin bulunmaması, yanıtın düzensizliği ve doğrulamanın zorlaşması bakımından bir başlangıç noktasıdır. Optimize edilmiş promptta rol tanımlama, örnek, kaynak kullanma kuralları, "kanıt yoksa belirt" ilkesi, çıktı şeması ve denetleme adımı bir araya getirilmiştir. Arayüzde Prompt Chaining (Evidence Review) seçeneği açıkken ikinci bir model çağrısı ilk yanıtı kaynak pasajlarıyla karşılaştırır ve desteklenmeyen iddiaları çıkarmaya çalışır. Seçenek kapalıyken yalnızca ilk model çağrısı çalışır; programın birebir alıntı doğrulama mekanizması yine etkindir. Program, iddia edilen alıntıyı ilgili pasaj metninde arar ve geçersiz kayıtları çıkarır. Birebir alıntının varlığı ile iddianın mantıksal olarak desteklenmesi farklıdır; ikincisi uzman/kullanıcı incelemesine ihtiyaç duyar. Prompt dosyaları `prompts/` dizininde açıkça sunulmuştur.
 
 ## 5. Deneysel tasarım
 
