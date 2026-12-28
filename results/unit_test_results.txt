@@ -22,6 +22,6 @@ test_schema_and_token_metrics (test_llm.OllamaContractTests.test_schema_and_toke
 test_zero_shot_no_schema (test_llm.OllamaContractTests.test_zero_shot_no_schema) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 0.073s
+Ran 22 tests in 0.069s
 
 OK

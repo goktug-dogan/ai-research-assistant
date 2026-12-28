@@ -130,7 +130,17 @@ Run the real LLM benchmark after setting live mode:
 python -m tests.benchmark
 ```
 
-The benchmark calls both workflows for eight tasks (24 model calls with review enabled), saves raw JSON outputs and a CSV score sheet in `results/`. It measures keyword recall (where applicable), exact-quote validation, calls, elapsed time, and tokens. Complete the blank correctness/groundedness/completeness columns by comparing answers with the ground truth in `tests/scenarios.json`. No live quality scores are claimed before this benchmark is run. Keep Ollama running during the benchmark; 24 calls may take several minutes or longer depending on hardware. Live output files are ignored by default to avoid accidentally committing private materials; for the provided synthetic fixtures only, review and explicitly add them before submission.
+The benchmark calls both workflows for eight tasks (24 model calls with review enabled), saves raw JSON outputs and a CSV score sheet in `results/`. It measures keyword recall (where applicable), exact-quote validation, calls, elapsed time, and tokens. For new runs, review the blank correctness/groundedness/completeness columns against `tests/scenarios.json`. Keep Ollama running during the benchmark; 24 calls may take several minutes or longer depending on hardware. New live output files are ignored by default to avoid accidentally committing private materials. The supplied run uses synthetic fixtures only and its original and reviewed outputs are intentionally tracked.
+
+### Recorded experiment (28 December 2026)
+
+The team supplied a live Qwen3 8B benchmark with 16 responses across eight scenarios and 24 model calls. All completed without an API error. AI-assisted rubric scoring based on the source documents (not independent human grading) yielded 39/48 for baseline and 44/48 for optimized. The optimized workflow produced 19 exact quotations, independently rechecked against the provided source texts, but did not improve completeness and consumed approximately 4.53× as many tokens. Mean latency was 4.18 s versus 6.98 s. The small synthetic dataset limits generalization.
+
+- `results/raw/`: original model outputs and metrics, preserved byte-for-byte.
+- `results/live_20261228_122902.json`: UTF-8 normalized raw response copy.
+- `results/live_20261228_122902.csv`: scored responses with per-case rationale.
+- `results/benchmark_summary.json`: derived metrics and checksums.
+- `results/EVALUATION.md` and `docs/PROJECT_REPORT.md`: comparative interpretation.
 
 ## Limitations
 
