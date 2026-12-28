@@ -26,11 +26,12 @@ class LLM:
             raise ModelError("LLM_PROVIDER ollama veya openai olmalıdır.")
         local=self.provider=="ollama"
         self.base=os.getenv("LLM_BASE_URL","http://127.0.0.1:11434" if local else "https://api.openai.com/v1").rstrip("/")
-        self.model=os.getenv("LLM_MODEL","qwen2.5:7b" if local else "gpt-4o-mini")
+        self.model=os.getenv("LLM_MODEL","qwen3:8b" if local else "gpt-4o-mini")
         self.key="" if local else (os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY",""))
         self.timeout=float(os.getenv("LLM_TIMEOUT","300" if local else "60"))
         self.context=int(os.getenv("OLLAMA_NUM_CTX","8192"))
         self.max_output=int(os.getenv("OLLAMA_NUM_PREDICT","1600"))
+        self.think=os.getenv("OLLAMA_THINK","false").lower() in {"1","true","yes"}
         if self.mode not in {"live","demo"}: raise ModelError("LLM_MODE demo veya live olmalıdır.")
 
     def complete(self,messages,json_output=False):
@@ -43,6 +44,8 @@ class LLM:
             endpoint=self.base+"/api/chat"
             payload={"model":self.model,"messages":messages,"stream":False,
                 "options":{"temperature":0.1,"num_ctx":self.context,"num_predict":self.max_output}}
+            # Qwen3 supports disabling its internal thinking mode. Both strategies use the same setting.
+            if self.model.lower().startswith(("qwen3:","qwen3.5:")): payload["think"]=self.think
             if json_output: payload["format"]=RESEARCH_SCHEMA
         else:
             endpoint=self.base+"/chat/completions"
