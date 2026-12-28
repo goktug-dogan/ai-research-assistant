@@ -150,7 +150,3 @@ The team supplied a live Qwen3 8B benchmark with 16 responses across eight scena
 - Input documents are treated as untrusted data; prompt-injection defenses are best-effort.
 - In-memory document storage is session-scoped and temporary. This prototype does not implement authentication, persistent storage, or production-grade access controls.
 - Real LLM quality results depend on model availability, configuration and actual benchmark execution.
-
-## Team
-
-Göktuğ Doğan (1306220120) & Ali Kemal Dilek (1306230043). Generative AI-assisted development is permitted by the course brief. Both team members should review, understand and approve the work, commit attribution and experimental results before submission.
